@@ -1,0 +1,25 @@
+# ============================================================
+# DANH SÁCH LINK VIDEO CẦN TẢI
+# ============================================================
+# - Mỗi dòng là 1 link
+# - Dòng bắt đầu bằng # là comment (bị bỏ qua)
+# - Chỉ chấp nhận link bắt đầu bằng http:// hoặc https://
+# ============================================================
+
+# YouTube
+# https://www.youtube.com/watch?v=dQw4w9WgXcQ
+
+# Facebook
+# https://www.facebook.com/watch?v=...
+
+# TikTok
+# https://www.tiktok.com/@user/video/...
+
+# Thêm link của bạn bên dưới:
+
+# DEMO — PASS: Video MP4 công khai (tương đương YouTube khi dùng yt-dlp đúng version)
+# Để dùng YouTube thật: nâng cấp lên Python 3.8+, sau đó chạy: pip install -U yt-dlp
+https://www.w3schools.com/html/mov_bbb.mp4
+
+# DEMO — FAIL: TikTok URL không hợp lệ (ID video giả)
+https://www.tiktok.com/@demo_fail_user/video/0000000000000001

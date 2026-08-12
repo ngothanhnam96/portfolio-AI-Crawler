@@ -1,0 +1,58 @@
+# ==================================================
+# CẤU HÌNH CÔNG CỤ TẢI VIDEO CỐC CỐC
+# ==================================================
+
+browser:
+  # Đường dẫn đến file thực thi Cốc Cốc (để trống = tự tìm)
+  coccoc_path: ""
+
+  # Đường dẫn đến ChromeDriver tương thích với Cốc Cốc (để trống = tự tìm)
+  # Tải ChromeDriver tại: https://chromedriver.chromium.org/downloads
+  driver_path: ""
+
+  # Kích thước cửa sổ browser
+  window_width: 1280
+  window_height: 800
+
+  # false = hiển thị cửa sổ browser (khuyến nghị để theo dõi)
+  # true  = chạy ẩn (không hiển thị)
+  headless: false
+
+download:
+  # Phương thức tải:
+  #   "ytdlp"  - Dùng yt-dlp (nhanh, hỗ trợ 1000+ website)
+  #   "coccoc" - Dùng nút tải tích hợp của Cốc Cốc
+  #   "auto"   - Thử yt-dlp trước, nếu thất bại dùng Cốc Cốc
+  method: "auto"
+
+  # Thư mục lưu video đã tải (tương đối từ thư mục tool)
+  download_dir: "downloads"
+
+  # Số lần thử lại tối đa khi 1 link thất bại
+  max_retries: 2
+
+  # Thời gian chờ giữa các lần retry (giây)
+  retry_delay: 2
+
+  # Timeout khi tải trang (giây)
+  page_load_timeout: 30
+
+  # Thời gian chờ sau khi trang tải để video được phát hiện (giây)
+  video_detect_timeout: 8
+
+  # Timeout để xác nhận download thực sự bắt đầu (giây)
+  # Không chỉ sleep() — tool kiểm tra file xuất hiện trong thư mục
+  confirm_timeout: 25
+
+  # Timeout tổng thể cho 1 video (giây)
+  download_timeout: 300
+
+paths:
+  # File chứa danh sách link cần tải
+  links_file: "links.txt"
+
+  # Thư mục chứa log
+  log_dir: "logs"
+
+  # File lưu link thất bại (để retry sau)
+  failed_links_file: "logs/failed_links.txt"
