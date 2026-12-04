@@ -4,6 +4,7 @@ Video Downloader
 """
 import logging
 import subprocess
+import sys
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -54,17 +55,17 @@ class VideoDownloader:
     def _check_ytdlp(self) -> bool:
         try:
             result = subprocess.run(
-                ["yt-dlp", "--version"],
+                [sys.executable, "-m", "yt_dlp", "--version"],
                 capture_output=True, text=True, timeout=10
             )
             if result.returncode == 0:
-                self.logger.debug(f"yt-dlp {result.stdout.strip()}")
+                self.logger.debug(f"yt-dlp {result.stdout.strip()} (via {sys.executable})")
                 return True
         except (FileNotFoundError, subprocess.TimeoutExpired):
             pass
 
         self.logger.warning(
-            "yt-dlp không tìm thấy trong PATH — phương thức 'ytdlp' không khả dụng.\n"
+            "yt-dlp không tìm thấy trong môi trường Python hiện tại — phương thức 'ytdlp' không khả dụng.\n"
             "  Cài đặt: pip install yt-dlp"
         )
         return False
@@ -127,7 +128,8 @@ class VideoDownloader:
         output_tmpl = str(self.download_dir / "%(title)s.%(ext)s")
 
         cmd = [
-            "yt-dlp",
+            sys.executable, "-m", "yt_dlp",
+            "--js-runtimes", "node",   # Node.js runtime for YouTube JS decryption
             "--no-playlist",
             "--output", output_tmpl,
             "--no-warnings",

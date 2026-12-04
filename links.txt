@@ -17,9 +17,8 @@
 
 # Thêm link của bạn bên dưới:
 
-# DEMO — PASS: Video MP4 công khai (tương đương YouTube khi dùng yt-dlp đúng version)
-# Để dùng YouTube thật: nâng cấp lên Python 3.8+, sau đó chạy: pip install -U yt-dlp
-https://www.w3schools.com/html/mov_bbb.mp4
+# DEMO — PASS: YouTube (yêu cầu Python 3.8+ + yt-dlp mới)
+https://www.youtube.com/watch?v=jNQXAC9IVRw
 
 # DEMO — FAIL: TikTok URL không hợp lệ (ID video giả)
 https://www.tiktok.com/@demo_fail_user/video/0000000000000001
